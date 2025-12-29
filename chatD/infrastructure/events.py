@@ -17,7 +17,7 @@ class Event:
     """Base event class."""
 
     event_type: str
-    source: str
+    source: str = ""
     timestamp: datetime = field(default_factory=datetime.now)
     data: Dict[str, Any] = field(default_factory=dict)
 

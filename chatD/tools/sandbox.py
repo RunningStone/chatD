@@ -128,10 +128,15 @@ class Sandbox:
             return False, f"Command '{base_command}' is blocked"
 
         # Check for command injection patterns
-        dangerous_chars = [";", "&", "|", "`", "$", "(", ")", "<", ">"]
+        # IMPORTANT: Even safe commands should not allow injection characters
+        dangerous_chars = [";", "&", "|", "`", "$", "(", ")"]
         for char in dangerous_chars:
-            if char in command and base_command not in self.SAFE_COMMANDS:
+            if char in command:
                 return False, f"Potentially dangerous character '{char}' detected"
+
+        # Allow redirection operators for safe commands only
+        if ("<" in command or ">" in command) and base_command not in self.SAFE_COMMANDS:
+            return False, "Redirection operators not allowed for this command"
 
         return True, "OK"
 

@@ -22,7 +22,7 @@ class TestSandbox:
         """Test executing a safe command."""
         result = sandbox.execute("echo hello", check_paths=False)
 
-        assert result.success or result.return_code == 0
+        assert result.return_code == 0
         assert "hello" in result.stdout
 
     def test_execute_blocked_command(self, sandbox):
@@ -52,9 +52,9 @@ class TestSandbox:
         for cmd in dangerous_commands:
             is_valid, reason = sandbox.validate_command(cmd)
             # Should be flagged as potentially dangerous
-            # (unless it's in SAFE_COMMANDS)
-            if ";" in cmd or "&&" in cmd or "`" in cmd:
-                assert not is_valid or "dangerous" in reason.lower()
+            # Commands with ; && or ` should be rejected
+            assert not is_valid
+            assert "dangerous" in reason.lower()
 
     def test_path_allowed(self, sandbox):
         """Test path validation."""
