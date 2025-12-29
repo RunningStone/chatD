@@ -1,0 +1,41 @@
+# Voice Agent Configuration Example
+# Copy this file to ~/.voice-agent/config.yaml and customize
+
+# Logging configuration
+log_level: INFO  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+
+# Audio configuration
+audio:
+  sample_rate: 16000  # Sample rate in Hz (8000-48000)
+  channels: 1  # Number of channels (1 or 2)
+  chunk_size: 1024  # Buffer size in samples
+  vad_threshold: 0.5  # VAD threshold (0.0-1.0)
+  silence_duration: 0.8  # Silence detection duration in seconds
+  input_device: "default"  # Input device name
+  output_device: "default"  # Output device name
+
+# Model configuration
+model:
+  model_name: "Qwen/Qwen3-Omni-7B"
+  vllm_url: "http://localhost:8901"  # vLLM server URL
+  max_tokens: 1024  # Maximum generation length
+  temperature: 0.7  # Sampling temperature (0.0-2.0)
+  context_limit: 14000  # Context token limit
+  speaker: "Chelsie"  # TTS voice (Chelsie, Ethan, Aiden)
+
+# Memory configuration
+memory:
+  storage_path: "~/.voice-agent/memory"  # Storage directory
+  db_name: "history.db"  # Database file name
+  max_session_tokens: 8000  # Maximum tokens in session
+  compress_threshold: 6000  # Token threshold to trigger compression
+  recent_turns_keep: 3  # Number of recent turns to keep after compression
+  embedding_provider: "synthetic"  # Embedding provider (synthetic, ollama)
+
+# Router configuration
+router:
+  confidence_threshold: 0.7  # Confidence threshold for local routing
+  daily_budget_usd: 1.0  # Daily budget in USD
+  claude_api_key: ""  # Claude API key (set via environment variable recommended)
+  claude_model: "claude-sonnet-4-20250514"  # Claude model to use
+  enable_external: true  # Enable external routing
